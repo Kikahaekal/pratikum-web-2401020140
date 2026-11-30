@@ -2,6 +2,7 @@
 
 use App\Models\Buku;
 use App\Models\Kategori;
+use App\Models\User;
 use Database\Seeders\BukuSeeder;
 use Database\Seeders\KategoriSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -10,6 +11,7 @@ uses(RefreshDatabase::class);
 
 test('books can be created updated and deleted through the resource routes', function () {
     $kategori = Kategori::create(['nama' => 'Basis Data']);
+    $this->actingAs(User::factory()->create());
 
     $this->get(route('buku.index'))
         ->assertOk()
@@ -43,6 +45,7 @@ test('books can be created updated and deleted through the resource routes', fun
 
 test('book validation rejects duplicate codes and missing required data', function () {
     $kategori = Kategori::create(['nama' => 'Basis Data']);
+    $this->actingAs(User::factory()->create());
     Buku::create([
         'kode' => 'BK001',
         'judul' => 'Dasar PHP',

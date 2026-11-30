@@ -7,6 +7,12 @@
 <body>
     <h1>Daftar Buku</h1>
 
+    <p>Masuk sebagai {{ auth()->user()->name }}</p>
+    <form action="{{ route('logout') }}" method="POST">
+        @csrf
+        <button type="submit">Keluar</button>
+    </form>
+
     <p><a href="{{ route('buku.create') }}">Tambah Buku</a></p>
 
     @if (session('status'))
